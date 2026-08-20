@@ -74,6 +74,7 @@ BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(BOARD_VENDOR_KERNEL_MODULES))
 -include vendor/qcom/defs/board-defs/vendor/virtio_spi_board.mk
 -include vendor/qcom/defs/board-defs/vendor/virtio_rtc_board.mk
 -include vendor/qcom/defs/board-defs/vendor/virtio_usb_board.mk
+-include vendor/qcom/defs/board-defs/vendor/virtio_video_board.mk
 
 # Disable QTI VHAL soong config flags — Cuttlefish provides its own VHAL via APEX
 $(call soong_config_set,qti,qti_android_version_above_16,false)
