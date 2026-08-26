@@ -91,6 +91,9 @@ PRODUCT_PACKAGES += qcvirtio_libEGL_mesa
 # otherwise it conflicts with the inherited root external/minigbm mapper.
 PRODUCT_PACKAGES += com.qcom.prime.gralloc
 
+# Use DMA-BUF heaps for gralloc buffer allocation.
+PRODUCT_VENDOR_PROPERTIES += vendor.gralloc.use_dma_buf_heaps=1
+
 # Do not include Cuttlefish ranchu Vulkan apex on this target. We ship
 # virtio-based Mesa Vulkan instead.
 TARGET_VULKAN_SUPPORT := false
