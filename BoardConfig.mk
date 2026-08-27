@@ -100,6 +100,8 @@ BOARD_BOOTCONFIG += androidboot.vendor.apex.com.android.hardware.gatekeeper=com.
 
 # Cuttlefish graphics: minigbm gralloc + DRM HWComposer + Mesa3D.
 BOARD_BOOTCONFIG += androidboot.hardware.egl=mesa
+BOARD_BOOTCONFIG += androidboot.hardware.vulkan=virtio
+BOARD_BOOTCONFIG += androidboot.cpuvulkan.version=0
 BOARD_BOOTCONFIG += androidboot.hardware.gralloc=minigbm
 BOARD_BOOTCONFIG += androidboot.hardware.hwcomposer=drm_minigbm
 BOARD_BOOTCONFIG += androidboot.hardware.hwcomposer.mode=client
