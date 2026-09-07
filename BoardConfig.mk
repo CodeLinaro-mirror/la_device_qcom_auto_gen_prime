@@ -83,6 +83,9 @@ $(call soong_config_set,qti,enable_qti_vhal,false)
 # Build QC VirtIO graphics modules only for LA Prime.
 $(call soong_config_set,qcvirtio_graphics,enabled,true)
 
+# Build QC VirtIO video (v4l2_codec2) modules only for LA Prime.
+$(call soong_config_set,qcvirtio_video,enabled,true)
+
 # Set the state to "orange" to be able to boot on HGY.
 # Must be added to BOARD_KERNEL_CMDLINE to have any effect.
 #BOARD_KERNEL_CMDLINE += androidboot.verifiedbootstate=orange
