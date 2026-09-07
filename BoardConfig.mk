@@ -47,7 +47,9 @@ BOARD_VENDOR_KERNEL_MODULES := \
     device/qcom/auto_gen-kernel/vendor_dlkm/virtio_snd.ko \
     device/qcom/auto_gen-kernel/vendor_dlkm/virtio_input.ko \
     device/qcom/auto_gen-kernel/vendor_dlkm/virtio-rng.ko \
-    device/qcom/auto_gen-kernel/vendor_dlkm/gpio-virtio.ko
+    device/qcom/auto_gen-kernel/vendor_dlkm/gpio-virtio.ko \
+    device/qcom/auto_gen-kernel/vendor_dlkm/kfifo_buf.ko \
+    device/qcom/auto_gen-kernel/vendor_dlkm/scmi_iio.ko
 
 BOARD_SYSTEM_KERNEL_MODULES := \
     device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/vmw_vsock_virtio_transport.ko \
