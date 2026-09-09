@@ -101,5 +101,6 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_sp
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_rtc_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_usb_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_video_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_camera_product.mk)
 
 endif #end of ENABLE_VENDOR_CUTTLEFISH
