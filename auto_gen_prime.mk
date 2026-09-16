@@ -77,6 +77,9 @@ PRODUCT_COPY_FILES += \
 # Copy as init.qcom.rc. The init process auto-loads only init.{androidboot.hardware}.rc from /vendor/etc/init/hw.
 PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/init.target.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.qcom.rc
 
+# Install the V4L2 codec setup script invoked by virtio_video_setup service.
+PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/video/virtio_video_setup.sh:$(TARGET_COPY_OUT_VENDOR)/bin/virtio_video_setup.sh
+
 PRODUCT_PRODUCT_PROPERTIES += persist.adb.tcp.port=5555
 PRODUCT_PRODUCT_PROPERTIES += service.adb.listen_addrs=vsock:5555
 PRODUCT_VENDOR_PROPERTIES += persist.vendor.usb.config=adb

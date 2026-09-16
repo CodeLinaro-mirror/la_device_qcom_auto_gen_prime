@@ -3,6 +3,19 @@
 #
 # auto_gen_prime specific init overrides
 
+# Setup virtio-video nodes.
+# Runs after /dev is fully populated so all virtio-video nodes are present.
+service virtio_video_setup /vendor/bin/virtio_video_setup.sh
+    class main
+    user system
+    group system
+    capabilities CHOWN FOWNER
+    oneshot
+    disabled
+
+on late-fs
+    start virtio_video_setup
+
 on early-init
     # Enable verbose kernel logging (loglevel 7 = KERN_DEBUG)
     loglevel 7
