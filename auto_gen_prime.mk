@@ -80,8 +80,8 @@ PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/init.target.rc:$(TARGET_COPY_OU
 PRODUCT_PRODUCT_PROPERTIES += persist.adb.tcp.port=5555
 PRODUCT_PRODUCT_PROPERTIES += service.adb.listen_addrs=vsock:5555
 PRODUCT_VENDOR_PROPERTIES += persist.vendor.usb.config=adb
-PRODUCT_VENDOR_PROPERTIES += ro.egl.apex=com.qcom.prime.gralloc
-PRODUCT_VENDOR_PROPERTIES += ro.vulkan.apex=com.qcom.prime.gralloc
+PRODUCT_VENDOR_PROPERTIES += ro.egl.apex=com.qcom.prime.graphics
+PRODUCT_VENDOR_PROPERTIES += ro.vulkan.apex=com.qcom.prime.graphics
 
 # VirtIO Mesa graphics APEX definition.
 PRODUCT_SOONG_NAMESPACES += external/virtio/mesa3d/apex
@@ -89,7 +89,7 @@ PRODUCT_SOONG_NAMESPACES += external/virtio/mesa3d/apex
 # Use VirtIO-local minigbm inside an override of the inherited Cuttlefish
 # gralloc APEX. Do not install its mapper directly to /vendor/lib*/hw,
 # otherwise it conflicts with the inherited root external/minigbm mapper.
-PRODUCT_PACKAGES += com.qcom.prime.gralloc
+PRODUCT_PACKAGES += com.qcom.prime.graphics
 
 # Do not include Cuttlefish ranchu Vulkan apex on this target. We ship
 # virtio-based Mesa Vulkan instead.
