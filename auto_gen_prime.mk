@@ -67,6 +67,17 @@ TRUSTY_SYSTEM_VM :=
 # vhal_proxy_server, which PVM does not always have.
 LOCAL_VHAL_PRODUCT_PACKAGE := android.hardware.automotive.vehicle@V4-default-service
 
+# EVS HAL configuration for V4L2-based VirtIO Camera feature.
+#  * PRODUCT_COPY_FILES must be placed before Cuttlefish is inherited because it prioritizes
+#    the first mentioned file and Cuttlesfish provides incompatible config_override.json.
+#  * android.hardware.automotive.evs-v4l2 implements IEvsEnumerator/hw/1 and works with V4L2 cameras.
+#  * ENABLE_MOCK_EVSHAL as false disables init.evs.rc from Cuttlefish and uses the default .rc file.
+#    If set to true, init.evs.rc provided by Cuttlefish launches evsmangerd with IEvsEnumerator/hw/0,
+#    which does not use V4L2 cameras. This causes the output to fallback to "no signal" pattern.
+ENABLE_MOCK_EVSHAL := false
+PRODUCT_PACKAGES += android.hardware.automotive.evs-v4l2
+PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/product_files/etc/automotive/evs/evs_config_override.json:${TARGET_COPY_OUT_VENDOR}/etc/automotive/evs/config_override.json
+
 $(call inherit-product, device/google/cuttlefish/vsoc_arm64_only/auto/aosp_cf.mk)
 
 # Cuttlefish fstab configuration

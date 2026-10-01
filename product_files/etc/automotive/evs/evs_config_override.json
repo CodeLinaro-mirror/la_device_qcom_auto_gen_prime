@@ -1,0 +1,32 @@
+{
+    "car" : {
+        "width"  : 77,
+        "wheelBase" : 118,
+        "frontExtent" : 45,
+        "rearExtent" : 41
+    },
+    "graphic" : {
+        "frontPixel" : 23,
+        "rearPixel" : 223
+    },
+    "displays" : [
+        {
+            "displayPort" : 255,
+            "frontRange" : 110,
+            "rearRange" : 110
+        }
+    ],
+    "cameras" : [
+        {
+            "cameraId" : "/dev/video0",
+            "function" : "reverse",
+            "x" : 0.0,
+            "y" : 30.0,
+            "z" : 50,
+            "yaw" : 180,
+            "pitch" : -30,
+            "hfov" : 125,
+            "vfov" : 70
+        }
+    ]
+}
