@@ -51,6 +51,8 @@ BOARD_VENDOR_KERNEL_MODULES := \
 
 BOARD_SYSTEM_KERNEL_MODULES := \
     device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/vmw_vsock_virtio_transport.ko \
+    device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/can.ko \
+    device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/can-raw.ko \
     device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/can-dev.ko \
     device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/ptp.ko \
     device/qcom/auto_gen-kernel/system_dlkm/flatten/lib/modules/pps_core.ko
