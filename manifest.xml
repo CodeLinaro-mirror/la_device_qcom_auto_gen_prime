@@ -8,4 +8,13 @@
      /vendor/etc/vintf/manifest/audiocontrol-default.xml.
 -->
 <manifest version="1.0" type="device" target-level="202504">
+    <!-- External Camera HAL, used by Camera2 -->
+    <hal format="aidl">
+        <name>android.hardware.camera.provider</name>
+        <version>1</version>
+        <interface>
+             <name>ICameraProvider</name>
+             <instance>external/0</instance>
+        </interface>
+    </hal>
 </manifest>

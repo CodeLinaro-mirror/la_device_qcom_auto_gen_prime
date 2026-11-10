@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<ExternalCamera>
+    <Provider>
+        <ignore>
+            <!-- No internal V4L2 nodes to ignore. -->
+        </ignore>
+    </Provider>
+    <Device>
+        <MaxJpegBufferSize bytes="6291456"/>
+        <NumVideoBuffers count="4"/>
+        <NumStillBuffers count="2"/>
+        <FpsList>
+            <Limit width="3840" height="2160" fpsBound="30.0"/>
+        </FpsList>
+        <!-- Fixed vehicle camera, not a removable webcam: report it as back-facing
+             so apps that look for BACK/FRONT cameras use it. -->
+        <LensFacing value="back"/>
+        <!-- The virtio-camera node only reports its native 1920x1536 (5:4). Also
+             advertise standard sizes, cropped/scaled by the HAL from that frame,
+             so apps and the framework (which assume sizes up to 1080p) find a
+             preview size. 5:4 keeps the full field of view; 16:9 and 4:3 are
+             center-cropped vertically. They inherit the native 30 fps. -->
+        <ExtraOutputSizes>
+            <Size width="1280" height="1024"/>
+            <Size width="640" height="512"/>
+            <Size width="1920" height="1080"/>
+            <Size width="1280" height="720"/>
+            <Size width="640" height="480"/>
+        </ExtraOutputSizes>
+    </Device>
+</ExternalCamera>

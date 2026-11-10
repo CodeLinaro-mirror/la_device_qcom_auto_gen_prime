@@ -78,6 +78,28 @@ ENABLE_MOCK_EVSHAL := false
 PRODUCT_PACKAGES += android.hardware.automotive.evs-v4l2
 PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/product_files/etc/automotive/evs/evs_config_override.json:${TARGET_COPY_OUT_VENDOR}/etc/automotive/evs/config_override.json
 
+# Enable the AOSP External Camera HAL (AIDL V1).
+# Pairs with the virtio-camera kernel module which exposes /dev/video0
+# as a V4L2 capture node. ExternalCameraProvider scans /dev/video* via
+# inotify and checks V4L2_CAP_VIDEO_CAPTURE on each node.
+PRODUCT_PACKAGES += android.hardware.camera.provider-V1-external-service
+# Declare external camera feature so PackageManager exposes FEATURE_CAMERA_EXTERNAL to apps.
+# Install vendor-specific external_camera_config.xml. The default HAL table (ExternalCameraUtils.cpp)
+# caps at 1920x1080@5fps and drops any larger resolution; the virtio-camera backend exposes 1920x1536,
+# so we extend the FpsList to cover it.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.camera.external.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.external.xml \
+    device/qcom/auto_gen_prime/camera/external_camera_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/external_camera_config.xml
+# Hint to the camera framework that only external cameras are present.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.camera.config=external
+
+# Camera2: use only the External Camera HAL on /dev/video0, no emulated test-pattern cameras.
+# The emulated-camera block in device/google/cuttlefish/shared/auto/device_vendor.mk also set
+# ENABLE_CAMERA_SERVICE; without it car_base.mk disables cameraserver (config.disable_cameraservice=true)
+# and adds HideCameraApps.
+USE_EMULATED_CAMERA2_HAL_AUTO := false
+ENABLE_CAMERA_SERVICE := true
+
 $(call inherit-product, device/google/cuttlefish/vsoc_arm64_only/auto/aosp_cf.mk)
 
 # Cuttlefish fstab configuration
