@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<MediaCodecs>
+    <Encoders>
+        <MediaCodec name="c2.v4l2.avc.encoder" type="video/avc" update="true">
+            <Limit name="measured-frame-rate-720x480" range="139-153" />
+            <Limit name="measured-frame-rate-1280x720" range="60-72" />
+            <Limit name="measured-frame-rate-1920x1088" range="34-42" />
+        </MediaCodec>
+    </Encoders>
+    <Decoders>
+        <MediaCodec name="c2.v4l2.avc.decoder" type="video/avc" update="true">
+            <Limit name="measured-frame-rate-720x480" range="227-351" />
+            <Limit name="measured-frame-rate-1280x720" range="230-292" />
+            <Limit name="measured-frame-rate-1920x1088" range="109-205" />
+        </MediaCodec>
+        <MediaCodec name="c2.v4l2.hevc.decoder" type="video/hevc" update="true">
+            <Limit name="measured-frame-rate-720x480" range="271-376" />
+            <Limit name="measured-frame-rate-1280x720" range="253-302" />
+            <Limit name="measured-frame-rate-1920x1088" range="107-205" />
+        </MediaCodec>
+        <MediaCodec name="c2.v4l2.vp8.decoder" type="video/x-vnd.on2.vp8" update="true">
+            <Limit name="measured-frame-rate-720x480" range="220-390" />
+            <Limit name="measured-frame-rate-1280x720" range="144-315" />
+            <Limit name="measured-frame-rate-1920x1088" range="103-210" />
+        </MediaCodec>
+        <MediaCodec name="c2.v4l2.vp9.decoder" type="video/x-vnd.on2.vp9" update="true">
+            <Limit name="measured-frame-rate-720x480" range="178-403" />
+            <Limit name="measured-frame-rate-1280x720" range="189-318" />
+            <Limit name="measured-frame-rate-1920x1088" range="106-200" />
+        </MediaCodec>
+    </Decoders>
+</MediaCodecs>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+ <!-- Disable not required software codecs  -->
+<MediaCodecs>
+    <Encoders>
+        <MediaCodec name="c2.android.avc.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.hevc.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.vp8.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.vp9.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.h263.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.mpeg4.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.av1.encoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.apv.encoder" update="true" enabled="false" />
+    </Encoders>
+    <Decoders>
+        <MediaCodec name="c2.android.avc.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.hevc.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.vp8.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.vp9.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.h263.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.mpeg4.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.av1.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.av1-dav1d.decoder" update="true" enabled="false" />
+        <MediaCodec name="c2.android.apv.decoder" update="true" enabled="false" />
+    </Decoders>
+</MediaCodecs>

@@ -101,4 +101,66 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_sp
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_rtc_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_usb_product.mk)
 
+# Codec2 HAL - v4l2_codec2 (AIDL)
+# Add the folder to the namespace.
+PRODUCT_SOONG_NAMESPACES += vendor/qcom/opensource/virtio/v4l2_codec2
+
+# Add the build targets.
+PRODUCT_PACKAGES += \
+    android.hardware.media.c2-service-v4l2 \
+    libc2plugin_store
+
+# Install media_codecs_c2.xml and media_codecs_performance_c2.xml.
+PRODUCT_COPY_FILES += \
+    device/qcom/auto_gen_prime/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
+    device/qcom/auto_gen_prime/media_codecs_performance_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_c2.xml
+
+# Set the maximum concurrent instances for decoder/encoder.
+# Should match "concurrent-instances" in media_codecs_c2.xml.
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.v4l2_codec2.decode_concurrent_instances=8 \
+    ro.vendor.v4l2_codec2.encode_concurrent_instances=8
+
+# Set dmabuf usage for input/output queues.
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.v4l2_codec2.decoder.use_dmabuf_inputqueue=false \
+    ro.vendor.v4l2_codec2.decoder.use_dmabuf_outputqueue=true \
+    ro.vendor.v4l2_codec2.encoder.use_dmabuf_inputqueue=true \
+    ro.vendor.v4l2_codec2.encoder.use_dmabuf_outputqueue=false
+
+# Codec2.0 poolMask:
+#   ION(16)
+#   BUFFERQUEUE(18)
+#   BLOB(19)
+#   V4L2_BUFFERQUEUE(20)
+#   V4L2_BUFFERPOOL(21)
+#   SECURE_LINEAR(22)
+#   SECURE_GRAPHIC(23)
+#
+# For linear buffer allocation with ION: 0xf50000
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.stagefright.c2-poolmask=0xf50000
+
+# Install extended seccomp policy for codec2.
+PRODUCT_COPY_FILES += \
+    device/qcom/auto_gen_prime/codec2.vendor.ext.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/android.hardware.media.c2-extended-seccomp_policy
+
+# Install media_codecs_custom.xml and media_codecs_performance_custom.xml.
+PRODUCT_COPY_FILES += \
+    device/qcom/auto_gen_prime/media_codecs_custom.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_custom.xml \
+    device/qcom/auto_gen_prime/media_codecs_performance_custom.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_custom.xml
+
+# Use custom XML media codecs configuration files.
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.media.xml_variant.codecs=_custom \
+    ro.media.xml_variant.codecs_performance=_custom
+
+# Select AIDL HAL in the media framework.
+PRODUCT_PROPERTY_OVERRIDES += \
+    media.c2.hal.selection=aidl
+
+# Allow input surface creation in the application process.
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.stagefright.c2inputsurface=-1
+
 endif #end of ENABLE_VENDOR_CUTTLEFISH

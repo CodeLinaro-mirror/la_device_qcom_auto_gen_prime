@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<MediaCodecs>
+   <Encoders>
+       <!-- Hardware encoder  -->
+       <MediaCodec name="c2.v4l2.avc.encoder" type="video/avc">
+           <Limit name="size" min="96x96" max="1920x1080" />
+           <Limit name="alignment" value="2x2" />
+           <Limit name="block-size" value="16x16" />
+           <Limit name="blocks-per-second" min="1" max="979200" />
+           <Limit name="bitrate" range="1-160000000" />
+           <Limit name="frame-rate" range="1-120" />
+           <Limit name="concurrent-instances" max="8" />
+           <Limit name="performance-point-1920x1080" value="60" />
+           <Limit name="performance-point-1280x720" value="120" />
+       </MediaCodec>
+    </Encoders>
+
+   <Decoders>
+       <!-- Hardware decoder  -->
+       <MediaCodec name="c2.v4l2.avc.decoder" type="video/avc" >
+           <Limit name="size" min="96x96" max="1920x1080" />
+           <Limit name="alignment" value="2x2" />
+           <Limit name="block-size" value="16x16" />
+           <Limit name="blocks-per-second" min="1" max="979200" />
+           <Limit name="bitrate" range="1-220000000" />
+           <Limit name="frame-rate" range="1-120" />
+           <Limit name="concurrent-instances" max="8" />
+           <Limit name="performance-point-1920x1080" value="60" />
+           <Limit name="performance-point-1280x720"  value="120" />
+           <Feature name="adaptive-playback" />
+       </MediaCodec>
+
+       <!-- Hardware decoder  -->
+       <MediaCodec name="c2.v4l2.hevc.decoder" type="video/hevc" >
+           <Limit name="size" min="96x96" max="1920x1080" />
+           <Limit name="alignment" value="2x2" />
+           <Limit name="block-size" value="16x16" />
+           <Limit name="blocks-per-second" min="1" max="979200" />
+           <Limit name="bitrate" range="1-220000000" />
+           <Limit name="frame-rate" range="1-120" />
+           <Limit name="concurrent-instances" max="8" />
+           <Limit name="performance-point-1920x1080" value="60" />
+           <Limit name="performance-point-1280x720"  value="120" />
+           <Feature name="adaptive-playback" />
+       </MediaCodec>
+
+       <!-- VP8 hardware decoder disabled (enabled="false").
+            It is not supported by qcvirtio-video backend yet.
+            Re-enable if VP8 codec support will be added on PVM side. -->
+       <MediaCodec name="c2.v4l2.vp8.decoder" type="video/x-vnd.on2.vp8" enabled="false" >
+           <Limit name="size" min="96x96" max="1920x1080" />
+           <Limit name="alignment" value="2x2" />
+           <Limit name="block-size" value="16x16" />
+           <Limit name="blocks-per-second" min="1" max="979200" />
+           <Limit name="bitrate" range="1-100000000" />
+           <Limit name="frame-rate" range="1-120" />
+           <Limit name="concurrent-instances" max="8" />
+           <Limit name="performance-point-1920x1080" value="60" />
+           <Limit name="performance-point-1280x720"  value="120" />
+           <Feature name="adaptive-playback" />
+       </MediaCodec>
+
+       <!-- Hardware decoder  -->
+       <MediaCodec name="c2.v4l2.vp9.decoder" type="video/x-vnd.on2.vp9" >
+           <Limit name="size" min="96x96" max="1920x1080" />
+           <Limit name="alignment" value="2x2" />
+           <Limit name="block-size" value="16x16" />
+           <Limit name="blocks-per-second" min="1" max="979200" />
+           <Limit name="bitrate" range="1-220000000" />
+           <Limit name="frame-rate" range="1-120" />
+           <Limit name="concurrent-instances" max="8" />
+           <Limit name="performance-point-1920x1080" value="60" />
+           <Limit name="performance-point-1280x720"  value="120" />
+           <Feature name="adaptive-playback" />
+       </MediaCodec>
+   </Decoders>
+</MediaCodecs>
