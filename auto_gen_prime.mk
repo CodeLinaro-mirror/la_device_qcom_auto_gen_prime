@@ -118,6 +118,7 @@ $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_sp
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_rtc_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_usb_product.mk)
 $(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_video_product.mk)
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/vendor/virtio_camera_product.mk)
 
 # Codec2 HAL - v4l2_codec2 (AIDL)
 # Add the folder to the namespace.
