@@ -22,6 +22,9 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy/sys
 # Add auto_gen_prime SEPolicy.
 BOARD_VENDOR_SEPOLICY_DIRS += device/qcom/sepolicy_vndr/generic/vendor/auto_gen_prime
 
+# Add minigbm gralloc SEPolicy.
+BOARD_VENDOR_SEPOLICY_DIRS += external/virtio/minigbm/cros_gralloc/sepolicy
+
 # Explicitly specify all required kernel modules. Vendor ramdisk modules and
 # DLKM modules are normally picked automatically based on their kernel prebuilt
 # location. However, LA Prime and Gen GVM use different subsets of modules
