@@ -94,16 +94,16 @@ PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/video/virtio_video_setup.sh:$(T
 PRODUCT_PRODUCT_PROPERTIES += persist.adb.tcp.port=5555
 PRODUCT_PRODUCT_PROPERTIES += service.adb.listen_addrs=vsock:5555
 PRODUCT_VENDOR_PROPERTIES += persist.vendor.usb.config=adb
+PRODUCT_VENDOR_PROPERTIES += ro.egl.apex=com.qcom.prime.graphics
+PRODUCT_VENDOR_PROPERTIES += ro.vulkan.apex=com.qcom.prime.graphics
 
-# EGL implementation from VirtIO Mesa (external/virtio/mesa3d).
-# See https://source.android.com/docs/core/graphics/implement-opengl-es.
+# VirtIO Mesa graphics APEX definition.
 PRODUCT_SOONG_NAMESPACES += external/virtio/mesa3d/apex
-PRODUCT_PACKAGES += qcvirtio_libEGL_mesa
 
 # Use VirtIO-local minigbm inside an override of the inherited Cuttlefish
 # gralloc APEX. Do not install its mapper directly to /vendor/lib*/hw,
 # otherwise it conflicts with the inherited root external/minigbm mapper.
-PRODUCT_PACKAGES += com.qcom.prime.gralloc
+PRODUCT_PACKAGES += com.qcom.prime.graphics
 
 # Use DMA-BUF heaps for gralloc buffer allocation.
 PRODUCT_VENDOR_PROPERTIES += vendor.gralloc.use_dma_buf_heaps=1
