@@ -1,9 +1,5 @@
 include device/qcom/gen4_gvm/BoardConfig.mk
 
-# gen4_gvm sets androidboot.selinux=enforcing in BOARD_BOOTCONFIG with := ,
-# which the kernel cmdline value does not override. Set it back to permissive here.
-BOARD_BOOTCONFIG := $(subst androidboot.selinux=enforcing,androidboot.selinux=permissive,$(BOARD_BOOTCONFIG))
-
 ifeq ($(ENABLE_VENDOR_CUTTLEFISH), true)
 
 # Remove SEPolicy added by Gen GVM. It clashes with the Cuttlefish SEPolicy below.
