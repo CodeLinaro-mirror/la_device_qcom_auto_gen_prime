@@ -112,9 +112,9 @@ PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/init.target.rc:$(TARGET_COPY_OU
 
 # Install the V4L2 codec setup script invoked by virtio_video_setup service.
 PRODUCT_COPY_FILES += device/qcom/auto_gen_prime/video/virtio_video_setup.sh:$(TARGET_COPY_OUT_VENDOR)/bin/virtio_video_setup.sh
-
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.disable_rename_eth0=1
 PRODUCT_PRODUCT_PROPERTIES += persist.adb.tcp.port=5555
-PRODUCT_PRODUCT_PROPERTIES += service.adb.listen_addrs=vsock:5555
+PRODUCT_PRODUCT_PROPERTIES += service.adb.listen_addrs=tcp:5555
 PRODUCT_VENDOR_PROPERTIES += persist.vendor.usb.config=adb
 PRODUCT_VENDOR_PROPERTIES += ro.egl.apex=com.qcom.prime.graphics
 PRODUCT_VENDOR_PROPERTIES += ro.vulkan.apex=com.qcom.prime.graphics
@@ -150,6 +150,8 @@ PRODUCT_SOONG_NAMESPACES += vendor/qcom/opensource/virtio/v4l2_codec2
 PRODUCT_PACKAGES += \
     android.hardware.media.c2-service-v4l2 \
     libc2plugin_store
+
+PRODUCT_PACKAGES += CneEthernetOverlay
 
 # Install media_codecs_c2.xml and media_codecs_performance_c2.xml.
 PRODUCT_COPY_FILES += \
