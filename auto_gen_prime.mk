@@ -100,6 +100,11 @@ PRODUCT_VENDOR_PROPERTIES += ro.vendor.camera.config=external
 USE_EMULATED_CAMERA2_HAL_AUTO := false
 ENABLE_CAMERA_SERVICE := true
 
+# AutoGenPrime has no supported UWB/HVC transport.  Set this before the
+# Cuttlefish product is inherited so it omits the UWB APEX and related files.
+CF_VENDOR_NO_UWB := true
+
+
 $(call inherit-product, device/google/cuttlefish/vsoc_arm64_only/auto/aosp_cf.mk)
 
 # Cuttlefish fstab configuration
